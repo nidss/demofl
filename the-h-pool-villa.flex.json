@@ -1,0 +1,179 @@
+{
+  "type": "bubble",
+  "size": "kilo",
+  "body": {
+    "type": "box",
+    "layout": "vertical",
+    "paddingAll": "16px",
+    "contents": [
+      {
+        "type": "box",
+        "layout": "vertical",
+        "cornerRadius": "8px",
+        "contents": [
+          {
+            "type": "image",
+            "url": "https://villadd.com/_next/image?url=https%3A%2F%2Fminio.priorsolution.co.th%2Fvilladd-prod-public%2FhouseDetail%2F019d6da0-607a-742e-b061-c17adc7b6c80.jpg&w=1200&q=75",
+            "size": "full",
+            "aspectMode": "cover",
+            "aspectRatio": "3:2"
+          },
+          {
+            "type": "box",
+            "layout": "baseline",
+            "position": "absolute",
+            "offsetTop": "8px",
+            "offsetEnd": "8px",
+            "backgroundColor": "#3E3E3Ecc",
+            "cornerRadius": "xl",
+            "paddingTop": "3px",
+            "paddingBottom": "3px",
+            "paddingStart": "8px",
+            "paddingEnd": "10px",
+            "contents": [
+              {
+                "type": "icon",
+                "url": "https://scdn.line-apps.com/n/channel_devcenter/img/fx/review_gold_star_28.png",
+                "size": "sm"
+              },
+              {
+                "type": "text",
+                "text": "4.2",
+                "size": "xs",
+                "color": "#ffffff",
+                "margin": "sm"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The H pool villa",
+        "weight": "bold",
+        "color": "#000000",
+        "size": "lg",
+        "margin": "md"
+      },
+      {
+        "type": "text",
+        "text": "รายละเอียด",
+        "weight": "bold",
+        "color": "#000000",
+        "size": "sm",
+        "margin": "md"
+      },
+      {
+        "type": "text",
+        "text": "🏖️ Pool Villa ห่างทะเล 8.9 กม. 3 ห้องนอน 4 ห้องน้ำ · รับได้สูงสุด 12 คน (คนเกิน +300/คืน) 🏊 สระส่วนตัว 7.2×3.5 ม. มีสไลเดอร์ 🎤 คาราโอเกะ 🔥 เตาปิ้งย่าง 🎱 โต๊ะพูล 🐾 รับสัตว์เลี้ยง (+300/คืน) 📋 เช็คอิน 14:00 · เช็คเอาท์ 11:00 · ประกัน 3,000 บาท (คืนวันออก) 🚗 จอดได้ 3 คัน",
+        "wrap": true,
+        "maxLines": 3,
+        "size": "xxs",
+        "color": "#333333",
+        "margin": "sm"
+      },
+      {
+        "type": "separator",
+        "margin": "lg",
+        "color": "#EEEEEE"
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "margin": "lg",
+        "spacing": "md",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "sm",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  { "type": "icon", "url": "https://YOUR_ICON_HOST/lucide/users.png", "size": "sm" },
+                  { "type": "text", "text": "10(12)", "size": "sm", "color": "#222222", "weight": "bold", "margin": "sm" }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  { "type": "icon", "url": "https://YOUR_ICON_HOST/lucide/bed-double.png", "size": "sm" },
+                  { "type": "text", "text": "3", "size": "sm", "color": "#222222", "weight": "bold", "margin": "sm" }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  { "type": "icon", "url": "https://YOUR_ICON_HOST/lucide/bath.png", "size": "sm" },
+                  { "type": "text", "text": "4", "size": "sm", "color": "#222222", "weight": "bold", "margin": "sm" }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "sm",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  { "type": "icon", "url": "https://YOUR_ICON_HOST/lucide/layers.png", "size": "sm" },
+                  { "type": "text", "text": "1", "size": "sm", "color": "#222222", "weight": "bold", "margin": "sm" }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  { "type": "icon", "url": "https://YOUR_ICON_HOST/lucide/waves.png", "size": "sm" },
+                  { "type": "text", "text": "8 กม.", "size": "sm", "color": "#222222", "weight": "bold", "margin": "sm" }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  { "type": "icon", "url": "https://YOUR_ICON_HOST/lucide/paw-print.png", "size": "sm" },
+                  { "type": "text", "text": "5", "size": "sm", "color": "#222222", "weight": "bold", "margin": "sm" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "ราคาเริ่มต้น/คืน",
+        "weight": "bold",
+        "color": "#000000",
+        "size": "sm",
+        "margin": "lg"
+      },
+      {
+        "type": "text",
+        "text": "5,400 บาท",
+        "weight": "bold",
+        "color": "#3F92D8",
+        "size": "lg",
+        "margin": "xs"
+      },
+      {
+        "type": "button",
+        "action": {
+          "type": "uri",
+          "label": "จองเลย",
+          "uri": "http://linecorp.com/"
+        },
+        "style": "primary",
+        "color": "#3F92D8",
+        "margin": "md"
+      }
+    ]
+  }
+}
