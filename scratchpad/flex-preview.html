@@ -1,8 +1,8 @@
-<title>Flex Carousel Preview</title>
+<title>The H Pool Villa</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" />
 
 <style>
   :root {
@@ -12,332 +12,183 @@
     --ink-soft: #475853;
     --ink-faint: #7d8c88;
     --line: #dbe3e1;
-    --accent: #06c755;      /* LINE green */
-    --accent-ink: #04361f;
-    --chat-bg: #90aecb;      /* LINE default chat wallpaper */
+    --accent: #3f92d8;          /* villa blue (card accent) */
+    --accent-ink: #0f3a5e;
+    --chat-bg: #90aecb;         /* LINE default chat wallpaper */
     --chat-bg-2: #7f9fbe;
-    --warn: #e8542f;
-    --warn-soft: #fde9e2;
+    --ok: #10a86a;
+    --ok-soft: #e2f6ec;
     --shadow: 0 1px 2px rgba(16,32,28,.14), 0 8px 24px rgba(16,32,28,.10);
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --sans: "Manrope", system-ui, sans-serif;
-    /* LINE-app font stack used INSIDE the rendered bubbles */
-    --line-font: -apple-system, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Noto Sans Thai", sans-serif;
+    --line-font: "Noto Sans Thai", -apple-system, "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0e1513;
-      --panel: #16201d;
-      --ink: #e8efec;
-      --ink-soft: #a4b3ae;
-      --ink-faint: #6f807b;
-      --line: #263230;
-      --accent: #22d46b;
-      --accent-ink: #04120a;
-      --chat-bg: #263a4f;
-      --chat-bg-2: #1e2f41;
-      --warn: #ff7a54;
-      --warn-soft: #3a2016;
+      --bg: #0e1513; --panel: #16201d; --ink: #e8efec; --ink-soft: #a4b3ae;
+      --ink-faint: #6f807b; --line: #263230; --accent: #57a6e6; --accent-ink: #bfe0fb;
+      --chat-bg: #263a4f; --chat-bg-2: #1e2f41; --ok: #35c489; --ok-soft: #10281d;
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px rgba(0,0,0,.45);
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0e1513;
-    --panel: #16201d;
-    --ink: #e8efec;
-    --ink-soft: #a4b3ae;
-    --ink-faint: #6f807b;
-    --line: #263230;
-    --accent: #22d46b;
-    --accent-ink: #04120a;
-    --chat-bg: #263a4f;
-    --chat-bg-2: #1e2f41;
-    --warn: #ff7a54;
-    --warn-soft: #3a2016;
+    --bg: #0e1513; --panel: #16201d; --ink: #e8efec; --ink-soft: #a4b3ae;
+    --ink-faint: #6f807b; --line: #263230; --accent: #57a6e6; --accent-ink: #bfe0fb;
+    --chat-bg: #263a4f; --chat-bg-2: #1e2f41; --ok: #35c489; --ok-soft: #10281d;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px rgba(0,0,0,.45);
   }
 
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.5;
   }
-
-  .wrap {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 40px 24px 72px;
-  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 72px; }
 
   header .eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 10px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
+    font-family: var(--mono); font-size: 12px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+    margin: 0 0 10px; display: flex; align-items: center; gap: 9px;
   }
   .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   header h1 {
-    font-size: clamp(28px, 4.4vw, 42px);
-    font-weight: 800;
-    letter-spacing: -.02em;
-    line-height: 1.05;
-    margin: 0 0 12px;
-    text-wrap: balance;
+    font-size: clamp(28px, 4.4vw, 42px); font-weight: 800; letter-spacing: -.02em;
+    line-height: 1.05; margin: 0 0 12px; text-wrap: balance;
   }
-  header p.lede {
-    margin: 0;
-    max-width: 60ch;
-    color: var(--ink-soft);
-    font-size: 16px;
-  }
+  header p.lede { margin: 0; max-width: 62ch; color: var(--ink-soft); font-size: 16px; }
+  header code { font-family: var(--mono); font-size: .85em; }
 
   .layout {
-    margin-top: 34px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
-    gap: 34px;
-    align-items: start;
+    margin-top: 34px; display: grid; grid-template-columns: minmax(0,1fr) 330px;
+    gap: 34px; align-items: start;
   }
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
 
-  /* ---- Phone ---- */
-  .stage {
-    display: flex;
-    justify-content: center;
-    padding: 22px 0;
-  }
+  /* ---------- phone ---------- */
+  .stage { display: flex; justify-content: center; padding: 22px 0; }
   .phone {
-    width: 390px;
-    max-width: 100%;
-    background: #05070a;
-    border-radius: 46px;
-    padding: 12px;
-    box-shadow: var(--shadow);
-    position: relative;
+    width: 390px; max-width: 100%; background: #05070a; border-radius: 46px;
+    padding: 12px; box-shadow: var(--shadow); position: relative;
+  }
+  .notch {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 128px; height: 26px; background: #05070a; border-radius: 0 0 16px 16px; z-index: 3;
   }
   .screen {
-    border-radius: 34px;
-    overflow: hidden;
-    background: var(--chat-bg);
-    background-image: linear-gradient(160deg, var(--chat-bg) 0%, var(--chat-bg-2) 100%);
+    border-radius: 34px; overflow: hidden; position: relative;
+    background: linear-gradient(160deg, var(--chat-bg) 0%, var(--chat-bg-2) 100%);
   }
   .status {
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    font-family: var(--mono);
-  }
-  .status .notch {
-    position: absolute;
-    top: 12px; left: 50%; transform: translateX(-50%);
-    width: 128px; height: 26px;
-    background: #05070a;
-    border-radius: 0 0 16px 16px;
+    height: 38px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; color: #fff; font-size: 13px; font-weight: 700; font-family: var(--mono);
   }
   .chatbar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 14px;
-    background: rgba(255,255,255,.16);
-    backdrop-filter: blur(4px);
-    color: #fff;
+    display: flex; align-items: center; gap: 10px; padding: 8px 14px;
+    background: rgba(255,255,255,.16); color: #fff;
   }
   .chatbar .av {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: var(--accent);
-    display: grid; place-items: center;
-    font-weight: 800; color: #fff; font-size: 15px;
-    flex: none;
+    width: 34px; height: 34px; border-radius: 50%; background: var(--accent);
+    display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 15px; flex: none;
   }
   .chatbar .who { font-weight: 700; font-size: 15px; line-height: 1.1; }
   .chatbar .sub { font-size: 11.5px; opacity: .82; }
-
   .chat-body { padding: 16px 12px 22px; }
-  .stamp {
-    text-align: center;
-    margin: 2px 0 14px;
-  }
-  .stamp span {
-    background: rgba(0,0,0,.28);
-    color: #fff;
-    font-size: 11px;
-    padding: 3px 12px;
-    border-radius: 999px;
-  }
+  .stamp { text-align: center; margin: 2px 0 14px; }
+  .stamp span { background: rgba(0,0,0,.28); color: #fff; font-size: 11px; padding: 3px 12px; border-radius: 999px; }
 
-  /* horizontal carousel exactly like LINE */
-  .carousel {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
+  .carousel { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
   .carousel::-webkit-scrollbar { height: 6px; }
   .carousel::-webkit-scrollbar-thumb { background: rgba(0,0,0,.25); border-radius: 999px; }
+
+  /* ---------- villa bubble (kilo ~260px, always light) ---------- */
   .bubble {
-    flex: none;
-    scroll-snap-align: start;
-    background: #ffffff;   /* flex bubbles stay light in both themes (JSON hardcodes #000 text) */
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,.22);
-    font-family: var(--line-font);
-    color: #111;
+    flex: none; width: 260px; background: #fff; color: #111;
+    border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.22);
+    font-family: var(--line-font); padding: 16px 16px 10px;
+  }
+  .hero {
+    position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px;
+    overflow: hidden; background: linear-gradient(150deg,#8fd3cb 0%,#a7d9ea 55%,#cfe6f2 100%);
+  }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero .ph {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px; color: #2a6b7a;
+  }
+  .hero .ph svg { width: 30px; height: 30px; opacity: .8; }
+  .hero .ph small { font-size: 9px; letter-spacing: .04em; opacity: .85; text-align: center; padding: 0 10px; }
+  .rating {
+    position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 3px;
+    background: #3e3e3ecc; color: #fff; border-radius: 999px; padding: 3px 9px 3px 7px;
+    font-size: 11px; font-weight: 500;
+  }
+  .rating svg { width: 12px; height: 12px; }
+
+  .title { font-weight: 700; color: #000; font-size: 16px; margin-top: 8px; }
+
+  .sec-h { font-weight: 700; color: #000; font-size: 13px; margin-top: 12px; }
+  .desc {
+    font-size: 11px; line-height: 1.5; color: #333; margin-top: 6px;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+    line-clamp: 3; overflow: hidden;
   }
 
-  /* ---- side panel ---- */
+  .facilities {
+    margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px 6px; padding-top: 12px; border-top: 1px solid #eee;
+  }
+  .fac { display: flex; align-items: center; gap: 6px; }
+  .fac svg { width: 18px; height: 18px; color: #3f92d8; flex: none; }
+  .fac span { font-size: 12px; font-weight: 600; color: #222; }
+
+  .price-label { font-weight: 700; color: #000; font-size: 13px; margin-top: 16px; }
+  .price { font-weight: 700; color: #3f92d8; font-size: 18px; margin-top: 2px; }
+  .book {
+    margin-top: 12px; background: #3f92d8; color: #fff; text-align: center;
+    font-weight: 700; font-size: 15px; padding: 11px; border-radius: 8px; cursor: pointer;
+  }
+
+  /* ---------- side panel ---------- */
   .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px 20px 8px;
-    box-shadow: var(--shadow);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px; box-shadow: var(--shadow);
   }
   .panel h2 {
-    font-size: 12px;
-    font-family: var(--mono);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 4px;
+    font-size: 12px; font-family: var(--mono); letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-faint); margin: 0 0 14px;
   }
-  .toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 0 16px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 8px;
+  ul.changes { list-style: none; margin: 0 0 4px; padding: 0; }
+  ul.changes li {
+    display: grid; grid-template-columns: 20px 1fr; gap: 10px;
+    padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13.5px;
   }
-  .toggle .t-label { font-weight: 700; font-size: 14px; }
-  .toggle .t-sub { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
-  .switch {
-    --w: 46px; --h: 26px;
-    appearance: none; -webkit-appearance: none;
-    width: var(--w); height: var(--h);
-    background: var(--line);
-    border-radius: 999px;
-    position: relative;
-    cursor: pointer;
-    transition: background .18s ease;
-    flex: none;
+  ul.changes li:last-child { border-bottom: 0; }
+  .tick {
+    width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center;
+    background: var(--ok-soft); color: var(--ok);
   }
-  .switch:checked { background: var(--accent); }
-  .switch::after {
-    content: "";
-    position: absolute;
-    top: 3px; left: 3px;
-    width: calc(var(--h) - 6px); height: calc(var(--h) - 6px);
-    background: #fff;
-    border-radius: 50%;
-    transition: transform .18s ease;
-    box-shadow: 0 1px 2px rgba(0,0,0,.3);
+  .tick svg { width: 12px; height: 12px; }
+  .changes b { font-weight: 700; }
+  .changes code {
+    font-family: var(--mono); font-size: 12px;
+    background: color-mix(in srgb, var(--ink) 8%, transparent); padding: 1px 5px; border-radius: 4px;
   }
-  .switch:checked::after { transform: translateX(calc(var(--w) - var(--h))); }
-  .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .changes .old { color: var(--ink-faint); text-decoration: line-through; }
 
-  ul.issues { list-style: none; margin: 4px 0 8px; padding: 0; }
-  ul.issues li {
-    display: grid;
-    grid-template-columns: 22px 1fr;
-    gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 13.5px;
+  .note {
+    margin-top: 16px; background: color-mix(in srgb, var(--accent) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    border-radius: 12px; padding: 13px 14px; font-size: 12.5px; color: var(--ink-soft);
   }
-  ul.issues li:last-child { border-bottom: 0; }
-  .badge-n {
-    width: 22px; height: 22px; border-radius: 6px;
-    display: grid; place-items: center;
-    font-family: var(--mono); font-size: 11px; font-weight: 600;
-    background: var(--warn-soft); color: var(--warn);
-  }
-  .badge-n.info { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
-  .issues b { font-weight: 700; }
-  .issues code {
-    font-family: var(--mono);
-    font-size: 12px;
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
-    padding: 1px 5px;
-    border-radius: 4px;
-  }
-  .issues .desc { color: var(--ink-soft); }
-
-  .foot {
-    margin-top: 18px;
-    font-size: 12.5px;
-    color: var(--ink-faint);
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-  }
-  .foot code { font-family: var(--mono); color: var(--ink-soft); }
-
-  /* ---- issue annotation overlay (toggled) ---- */
-  [data-issue] { position: relative; }
-  .annot [data-issue="spell"] {
-    outline: 2px solid var(--warn);
-    outline-offset: 1px;
-    border-radius: 3px;
-    background: rgba(232,84,47,.14);
-  }
-  .annot [data-issue="empty"] {
-    outline: 2px dashed var(--warn);
-    outline-offset: 0;
-    min-height: 12px;
-    background: repeating-linear-gradient(45deg, rgba(232,84,47,.10) 0 6px, transparent 6px 12px);
-  }
-  .annot [data-issue="offset"] {
-    outline: 2px solid #d99800;
-    outline-offset: 2px;
-    border-radius: 50%;
-  }
-  [data-issue] .pin {
-    display: none;
-    position: absolute;
-    top: -9px; right: -9px;
-    width: 18px; height: 18px;
-    border-radius: 50%;
-    background: var(--warn);
-    color: #fff;
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 18px;
-    text-align: center;
-    z-index: 5;
-    box-shadow: 0 1px 3px rgba(0,0,0,.4);
-  }
-  .annot [data-issue] .pin { display: block; }
-  [data-issue="offset"] .pin { background: #d99800; }
+  .note b { color: var(--ink); }
+  .note code { font-family: var(--mono); font-size: 11.5px; }
 </style>
 
 <div class="wrap">
   <header>
-    <p class="eyebrow"><span class="dot"></span> LINE Flex Message · Carousel</p>
-    <h1>Hotel Rooms Carousel</h1>
-    <p class="lede">A live render of your Flex JSON, drawn the way LINE would lay it out — three <code style="font-family:var(--mono);font-size:.85em">kilo</code> bubbles that scroll sideways. Flip on <b>Highlight issues</b> to see the spots worth fixing before you ship.</p>
+    <p class="eyebrow"><span class="dot"></span> LINE Flex Message · Villa Card</p>
+    <h1>The H Pool Villa</h1>
+    <p class="lede">การ์ดวิลล่าฉบับอัปเดต — รูปหลักใหม่, ชื่อ, รายละเอียดแบบ 3 บรรทัด (เกินตัด <code>…</code>), แถวสิ่งอำนวยความสะดวกเป็นไอคอน <b>lucide</b> ล้วน และราคา/ปุ่มภาษาไทย เปิดดูในกรอบมือถือด้านล่าง</p>
   </header>
 
   <div class="layout">
@@ -345,20 +196,70 @@
       <div class="phone">
         <div class="notch"></div>
         <div class="screen">
-          <div class="status">
-            <span>9:41</span>
-            <span>5G ▪ 100%</span>
-          </div>
+          <div class="status"><span>9:41</span><span>5G ▪ 100%</span></div>
           <div class="chatbar">
             <div class="av">H</div>
             <div>
-              <div class="who">Hotel Booking</div>
+              <div class="who">The H Pool Villa</div>
               <div class="sub">online</div>
             </div>
           </div>
           <div class="chat-body">
-            <div class="stamp"><span>Today</span></div>
-            <div class="carousel" id="carousel" aria-label="Flex carousel render"></div>
+            <div class="stamp"><span>วันนี้</span></div>
+            <div class="carousel">
+              <div class="bubble">
+                <div class="hero">
+                  <img
+                    src="https://villadd.com/_next/image?url=https%3A%2F%2Fminio.priorsolution.co.th%2Fvilladd-prod-public%2FhouseDetail%2F019d6da0-607a-742e-b061-c17adc7b6c80.jpg&w=1200&q=75"
+                    alt="The H Pool Villa"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <div class="ph" style="display:none">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    <small>รูปจริงจะแสดงใน LINE<br/>(preview บล็อกรูป external)</small>
+                  </div>
+                  <div class="rating">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z" fill="#f5b301" stroke="none"/></svg>
+                    4.2
+                  </div>
+                </div>
+
+                <div class="title">The H pool villa</div>
+
+                <div class="sec-h">รายละเอียด</div>
+                <div class="desc">🏖️ Pool Villa ห่างทะเล 8.9 กม. 3 ห้องนอน 4 ห้องน้ำ · รับได้สูงสุด 12 คน (คนเกิน +300/คืน) 🏊 สระส่วนตัว 7.2×3.5 ม. มีสไลเดอร์ 🎤 คาราโอเกะ 🔥 เตาปิ้งย่าง 🎱 โต๊ะพูล 🐾 รับสัตว์เลี้ยง (+300/คืน) 📋 เช็คอิน 14:00 · เช็คเอาท์ 11:00 · ประกัน 3,000 บาท (คืนวันออก) 🚗 จอดได้ 3 คัน</div>
+
+                <div class="facilities">
+                  <div class="fac">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>10(12)</span>
+                  </div>
+                  <div class="fac">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/><path d="M12 4v6"/></svg>
+                    <span>3</span>
+                  </div>
+                  <div class="fac">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.68 3 4 3.68 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M10 5 8 7"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M17 19v2"/></svg>
+                    <span>4</span>
+                  </div>
+                  <div class="fac">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+                    <span>1</span>
+                  </div>
+                  <div class="fac">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+                    <span>8 กม.</span>
+                  </div>
+                  <div class="fac">
+                    <svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="6" cy="8.5" rx="1.7" ry="2.3"/><ellipse cx="10" cy="6.7" rx="1.8" ry="2.6"/><ellipse cx="14" cy="6.7" rx="1.8" ry="2.6"/><ellipse cx="18" cy="8.5" rx="1.7" ry="2.3"/><path d="M12 12c-3 0-5.1 2.2-5.1 4.6 0 1.9 1.5 3 3.2 3 1 0 1.5-.45 1.9-.45s.9.45 1.9.45c1.7 0 3.2-1.1 3.2-3 0-2.4-2.1-4.6-5.1-4.6Z"/></g></svg>
+                    <span>5</span>
+                  </div>
+                </div>
+
+                <div class="price-label">ราคาเริ่มต้น/คืน</div>
+                <div class="price">5,400 บาท</div>
+                <div class="book">จองเลย</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -366,40 +267,10 @@
 
     <aside>
       <div class="panel">
-        <div class="toggle">
-          <div>
-            <div class="t-label">Highlight issues</div>
-            <div class="t-sub">Overlay the fixes on the render</div>
-          </div>
-          <input type="checkbox" class="switch" id="annotToggle" aria-label="Highlight issues" />
-        </div>
-
-        <h2>What to fix</h2>
-        <ul class="issues">
-          <li>
-            <span class="badge-n">1</span>
-            <span><b>Spelling</b> — <code>Discription</code> → <b>Description</b> <span class="desc">(all 3 bubbles)</span></span>
-          </li>
-          <li>
-            <span class="badge-n">2</span>
-            <span><b>Spelling</b> — <code>Facilties</code> → <b>Facilities</b> <span class="desc">(all 3 bubbles)</span></span>
-          </li>
-          <li>
-            <span class="badge-n">3</span>
-            <span><b>Empty box</b> under Facilities — <code>"contents": []</code> <span class="desc">does nothing, remove it</span></span>
-          </li>
-          <li>
-            <span class="badge-n info">4</span>
-            <span><b>Inconsistent offset</b> — <code>+N</code> badge uses <code>10px</code> on bubbles 1–2 but <code>sm</code> on bubble 3</span>
-          </li>
-          <li>
-            <span class="badge-n info">i</span>
-            <span><b>Square heroes</b> — no <code>aspectRatio</code> set, so images render 1:1 (this is real LINE behaviour, add <code>aspectRatio</code> for a wide photo)</span>
-          </li>
-        </ul>
-        <div class="foot">
-          <span>↔</span>
-          <span>Drag the cards sideways to see all three bubbles.</span>
+        <h2>อัปเดตแล้ว 6 จุด</h2>
+        <ul class="changes" id="changes"></ul>
+        <div class="note">
+          <b>สำหรับ LINE Flex จริง:</b> ไอคอน lucide เป็น SVG ใช้ในหน้านี้ได้ แต่ LINE รองรับเฉพาะ <code>image</code>/<code>icon</code> ที่เป็น <b>URL รูป</b> — ต้อง export ไอคอนเป็น PNG/โฮสต์ก่อน ส่วนการตัด 3 บรรทัดใน LINE ให้ตั้ง <code>"maxLines": 3</code> ที่ text
         </div>
       </div>
     </aside>
@@ -407,252 +278,19 @@
 </div>
 
 <script>
-/* ------------------------------------------------------------------
-   Minimal LINE Flex renderer — supports the subset used by this JSON.
-   Goal: faithful preview, not a full spec implementation.
-------------------------------------------------------------------- */
-const SP  = { none:0, xs:4, sm:8, md:12, lg:16, xl:20, xxl:24 };
-const CR  = { none:0, xs:2, sm:4, md:6, lg:8, xl:12, xxl:16 };
-const FS  = { xxs:11, xs:13, sm:14, md:15, lg:19, xl:22, xxl:27 };
-const IMG = { xxs:40, xs:60, sm:80, md:100, lg:120, xl:140, xxl:160 };
-
-function px(v, map){
-  if (v == null) return null;
-  if (typeof v === "number") return v;
-  if (typeof v === "string"){
-    if (v.endsWith("px")) return parseFloat(v);
-    if (map && v in map) return map[v];
-  }
-  return null;
-}
-const u = n => (n == null ? null : n + "px");
-
-function applyOffsets(el, node){
-  const abs = node.position === "absolute";
-  el.style.position = abs ? "absolute" : "relative";
-  const t = px(node.offsetTop, SP), b = px(node.offsetBottom, SP),
-        s = px(node.offsetStart, SP), e = px(node.offsetEnd, SP);
-  if (t != null) el.style.top = u(t);
-  if (b != null) el.style.bottom = u(b);
-  if (s != null) el.style.left = u(s);
-  if (e != null) el.style.right = u(e);
-}
-
-function pin(el, num){
-  const p = document.createElement("span");
-  p.className = "pin";
-  p.textContent = num;
-  el.appendChild(p);
-}
-
-function render(node, parentLayout){
-  if (!node) return null;
-  let el;
-
-  if (node.type === "box"){
-    el = document.createElement("div");
-    el.style.display = "flex";
-    el.style.flexDirection = node.layout === "vertical" ? "column" : "row";
-    if (node.layout === "baseline") el.style.alignItems = "baseline";
-    if (node.layout === "horizontal") el.style.alignItems = "flex-start";
-    el.style.flex = "none";
-
-    const w = px(node.width, null), h = px(node.height, null);
-    if (w != null) el.style.width = u(w);
-    if (h != null){ el.style.height = u(h); el.style.overflow = "hidden"; }
-    if (node.backgroundColor) el.style.background = node.backgroundColor;
-    const cr = px(node.cornerRadius, CR);
-    if (cr != null) el.style.borderRadius = u(cr);
-
-    // padding
-    const pa = px(node.paddingAll, SP);
-    if (pa != null) el.style.padding = u(pa);
-    const pt = px(node.paddingTop, SP), pb = px(node.paddingBottom, SP),
-          ps = px(node.paddingStart, SP), pe = px(node.paddingEnd, SP);
-    if (pt != null) el.style.paddingTop = u(pt);
-    if (pb != null) el.style.paddingBottom = u(pb);
-    if (ps != null) el.style.paddingLeft = u(ps);
-    if (pe != null) el.style.paddingRight = u(pe);
-
-    applyOffsets(el, node);
-
-    // margin (leading gap relative to siblings)
-    const m = px(node.margin, SP);
-    if (m != null) el.style[parentLayout === "vertical" || !parentLayout ? "marginTop" : "marginLeft"] = u(m);
-
-    (node.contents || []).forEach(c => {
-      const child = render(c, node.layout);
-      if (child) el.appendChild(child);
-    });
-
-    // annotation: empty facilities box
-    if ((node.contents || []).length === 0){
-      el.setAttribute("data-issue", "empty");
-      pin(el, "3");
-    }
-  }
-
-  else if (node.type === "text"){
-    el = document.createElement("div");
-    el.textContent = node.text || "";
-    el.style.fontSize = u(px(node.size, FS) ?? FS.md);
-    el.style.color = node.color || "#111111";
-    if (node.weight === "bold") el.style.fontWeight = "700";
-    if (node.wrap){ el.style.whiteSpace = "normal"; el.style.wordBreak = "break-word"; }
-    else { el.style.whiteSpace = "nowrap"; el.style.overflow = "hidden"; el.style.textOverflow = "ellipsis"; }
-    el.style.flex = "none";
-    el.style.lineHeight = "1.35";
-    if (node.gravity === "bottom") el.style.alignSelf = "flex-end";
-    else if (node.gravity === "center") el.style.alignSelf = "center";
-    else if (node.gravity === "top") el.style.alignSelf = "flex-start";
-    applyOffsets(el, node);
-    const m = px(node.margin, SP);
-    if (m != null) el.style[parentLayout === "vertical" || !parentLayout ? "marginTop" : "marginLeft"] = u(m);
-
-    // annotations
-    if (/^(Discription|Facilties)$/.test((node.text || "").trim())){
-      el.setAttribute("data-issue", "spell");
-      pin(el, /Disc/.test(node.text) ? "1" : "2");
-    }
-    if (/^\+\d+$/.test((node.text || "").trim())){
-      // the +N badge label — flag the inconsistent-offset one
-      el.dataset.badge = "plus";
-    }
-  }
-
-  else if (node.type === "image" || node.type === "icon"){
-    el = document.createElement("img");
-    el.src = node.url;
-    el.alt = "";
-    el.style.flex = "none";
-    el.style.objectFit = node.aspectMode === "cover" ? "cover" : "contain";
-    el.style.display = "block";
-    if (node.size === "full"){
-      el.style.width = "100%";
-      el.style.aspectRatio = "1 / 1";   // LINE default aspectRatio when unset
-    } else {
-      const s = px(node.size, node.type === "icon" ? FS : IMG) ?? (node.type === "icon" ? 14 : 40);
-      el.style.width = u(s);
-      el.style.height = u(s);
-    }
-    if (node.align === "center") el.style.alignSelf = "center";
-    else if (node.align === "end") el.style.alignSelf = "flex-end";
-    else el.style.alignSelf = "flex-start";
-    applyOffsets(el, node);
-    const m = px(node.margin, SP);
-    if (m != null) el.style[parentLayout === "vertical" || !parentLayout ? "marginTop" : "marginLeft"] = u(m);
-  }
-
-  else if (node.type === "button"){
-    el = document.createElement("div");
-    el.textContent = node.action ? node.action.label : "";
-    el.style.background = node.color || "var(--accent)";
-    el.style.color = node.style === "primary" ? "#fff" : (node.color || "#111");
-    el.style.textAlign = "center";
-    el.style.fontWeight = "700";
-    el.style.fontSize = "15px";
-    el.style.padding = "11px 12px";
-    el.style.borderRadius = "8px";
-    el.style.marginTop = "10px";
-    el.style.flex = "none";
-    el.style.cursor = "pointer";
-    applyOffsets(el, node);
-  }
-
-  else {
-    el = document.createElement("div");
-  }
-  return el;
-}
-
-const FLEX = {
-  "type": "carousel",
-  "contents": [
-    { "type":"bubble","size":"kilo","body":{ "type":"box","layout":"vertical","contents":[
-      { "type":"box","layout":"vertical","contents":[ { "type":"image","url":"https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/cache/v2/5f5a6dfa24c23.jpg/1280x720/fit/80/6527703c22510107c74303e6f757a638.jpg","size":"full","align":"start","aspectMode":"cover" } ],"offsetTop":"none" },
-      { "type":"box","layout":"vertical","contents":[ { "type":"text","text":"Deluxe Rooms","weight":"bold","color":"#000000" } ],"offsetStart":"none","offsetTop":"sm" },
-      { "type":"box","layout":"baseline","contents":[ { "type":"icon","url":"https://scdn.line-apps.com/n/channel_devcenter/img/fx/review_gold_star_28.png","offsetTop":"sm","offsetStart":"md","size":"sm" },{ "type":"text","text":"4.2","size":"xs","margin":"sm","gravity":"top","offsetStart":"md","offsetTop":"sm","color":"#ffffff" } ],"position":"absolute","offsetTop":"20px","backgroundColor":"#3E3E3Ecc","cornerRadius":"xl","width":"55px","height":"25px","offsetEnd":"20px" },
-      { "type":"box","layout":"vertical","contents":[ { "type":"text","text":"Discription","size":"sm","weight":"bold","color":"#000000" } ],"offsetTop":"md" },
-      { "type":"box","layout":"vertical","contents":[ { "type":"text","text":"Stylish and comfortable, with a nod to the Jet Age, these rooms make the most of natural light and city views.","wrap":true,"size":"xxs" } ],"offsetStart":"none","width":"230px","offsetTop":"md" },
-      { "type":"box","layout":"vertical","contents":[ { "type":"text","text":"Facilties","size":"sm","weight":"bold","color":"#000000" },{ "type":"box","layout":"vertical","contents":[] } ],"offsetTop":"20px" },
-      { "type":"box","layout":"vertical","contents":[ { "type":"box","layout":"horizontal","contents":[
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Wifi","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/93/93158.png","size":"16px","align":"start","offsetTop":"xs","offsetStart":"sm"} ],"offsetTop":"xxl","width":"30px" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"King bed","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/952/952772.png","size":"20px","align":"start","offsetTop":"xs","offsetStart":"xl"} ],"offsetTop":"xxl","width":"60px","offsetStart":"md" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Sofa","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/333/333493.png","size":"24px","align":"start","offsetStart":"xs"} ],"offsetTop":"xxl","offsetStart":"xl","width":"50px" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Iron","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/114/114834.png","size":"28px","align":"start","offsetBottom":"sm"} ],"offsetTop":"xxl","offsetStart":"xl" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"+5","offsetTop":"10px","offsetStart":"10px","color":"#ffffff"} ],"backgroundColor":"#000000","width":"40px","height":"40px","cornerRadius":"60px","offsetTop":"xl" }
-      ],"height":"60px" } ] },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Total Price","weight":"bold","size":"sm","color":"#000000"} ],"offsetTop":"lg" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"120$ / night","offsetTop":"md","weight":"bold","color":"#3F92D8"} ],"height":"50px","offsetTop":"sm" },
-      { "type":"button","action":{"type":"uri","label":"Book Now","uri":"http://linecorp.com/"},"style":"primary","color":"#3F92D8" }
-    ],"paddingAll":"0px","paddingBottom":"10px","paddingStart":"lg","paddingEnd":"lg","paddingTop":"lg" } },
-
-    { "type":"bubble","size":"kilo","body":{ "type":"box","layout":"vertical","contents":[
-      { "type":"box","layout":"vertical","contents":[ { "type":"image","url":"https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/cache/v2/5cd9b6593b1c7.jpg/1280x720/fit/80/a52a45c417f4ec7ebf0b4f5a72af0433.jpg","size":"full","align":"start","aspectMode":"cover" } ],"offsetTop":"none" },
-      { "type":"box","layout":"horizontal","contents":[ {"type":"text","text":"Deluxe Rooms","weight":"bold","color":"#000000"},{"type":"text","text":"Only 1 room left!","weight":"bold","color":"#EC1C1C","size":"xs","gravity":"bottom"} ],"offsetStart":"none","offsetTop":"sm" },
-      { "type":"box","layout":"baseline","contents":[ {"type":"icon","url":"https://scdn.line-apps.com/n/channel_devcenter/img/fx/review_gold_star_28.png","offsetTop":"sm","offsetStart":"md","size":"sm"},{"type":"text","text":"4.5","size":"xs","margin":"sm","gravity":"top","offsetStart":"md","offsetTop":"sm","color":"#ffffff"} ],"position":"absolute","offsetTop":"20px","backgroundColor":"#3E3E3Ecc","cornerRadius":"xl","width":"55px","height":"25px","offsetEnd":"20px" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Discription","size":"sm","weight":"bold","color":"#000000"} ],"offsetTop":"md" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Take things up a notch in these rooms on our highest floors with stunning views of Kansas City.","wrap":true,"size":"xxs"} ],"offsetStart":"none","width":"230px","offsetTop":"md" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Facilties","size":"sm","weight":"bold","color":"#000000"},{"type":"box","layout":"vertical","contents":[]} ],"offsetTop":"20px" },
-      { "type":"box","layout":"vertical","contents":[ { "type":"box","layout":"horizontal","contents":[
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Wifi","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/93/93158.png","size":"16px","align":"start","offsetTop":"xs","offsetStart":"sm"} ],"offsetTop":"xxl","width":"30px" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"King bed","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/952/952772.png","size":"20px","align":"start","offsetTop":"xs","offsetStart":"xl"} ],"offsetTop":"xxl","width":"60px","offsetStart":"md" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Sofa","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/333/333493.png","size":"24px","align":"start","offsetStart":"xs"} ],"offsetTop":"xxl","offsetStart":"xl","width":"50px" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Iron","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/114/114834.png","size":"28px","align":"start","offsetBottom":"sm"} ],"offsetTop":"xxl","offsetStart":"xl" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"+8","offsetTop":"10px","offsetStart":"10px","color":"#ffffff"} ],"backgroundColor":"#000000","width":"40px","height":"40px","cornerRadius":"60px","offsetTop":"xl" }
-      ],"height":"60px" } ] },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Total Price","weight":"bold","size":"sm","color":"#000000"} ],"offsetTop":"lg" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"150$ / night","offsetTop":"md","weight":"bold","color":"#3F92D8"} ],"height":"50px","offsetTop":"sm" },
-      { "type":"button","action":{"type":"uri","label":"Book Now","uri":"http://linecorp.com/"},"style":"primary","color":"#3F92D8" }
-    ],"paddingAll":"0px","paddingBottom":"10px","paddingStart":"lg","paddingEnd":"lg","paddingTop":"lg" } },
-
-    { "type":"bubble","size":"kilo","body":{ "type":"box","layout":"vertical","contents":[
-      { "type":"box","layout":"vertical","contents":[ {"type":"image","url":"https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/cache/v2/5f5a6e0f69621.jpg/1280x720/fit/80/67847187902c93b863d44388d57b88fe.jpg","size":"full","align":"start","aspectMode":"cover"} ],"offsetTop":"none" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Luxury Corner Rooms","weight":"bold","color":"#000000"} ],"offsetStart":"none","offsetTop":"sm" },
-      { "type":"box","layout":"baseline","contents":[ {"type":"icon","url":"https://scdn.line-apps.com/n/channel_devcenter/img/fx/review_gold_star_28.png","offsetTop":"sm","offsetStart":"md","size":"sm"},{"type":"text","text":"4.9","size":"xs","margin":"sm","gravity":"top","offsetStart":"md","offsetTop":"sm","color":"#ffffff"} ],"position":"absolute","offsetTop":"20px","backgroundColor":"#3E3E3Ecc","cornerRadius":"xl","width":"55px","height":"25px","offsetEnd":"20px" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Discription","size":"sm","weight":"bold","color":"#000000"} ],"offsetTop":"md" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Our corner rooms feature a comfortable, contemporary KC-inspired design and give you double the views of Kansas City.","wrap":true,"size":"xxs"} ],"offsetStart":"none","width":"230px","offsetTop":"md" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Facilties","size":"sm","weight":"bold","color":"#000000"},{"type":"box","layout":"vertical","contents":[]} ],"offsetTop":"20px" },
-      { "type":"box","layout":"vertical","contents":[ { "type":"box","layout":"horizontal","contents":[
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Wifi","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/93/93158.png","size":"16px","align":"start","offsetTop":"xs","offsetStart":"sm"} ],"offsetTop":"xxl","width":"30px" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"King bed","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/952/952772.png","size":"20px","align":"start","offsetTop":"xs","offsetStart":"xl"} ],"offsetTop":"xxl","width":"60px","offsetStart":"md" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Sofa","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/333/333493.png","size":"24px","align":"start","offsetStart":"xs"} ],"offsetTop":"xxl","offsetStart":"xl","width":"50px" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Iron","size":"xs"},{"type":"image","url":"https://cdn-icons-png.flaticon.com/512/114/114834.png","size":"28px","align":"start","offsetBottom":"sm"} ],"offsetTop":"xxl","offsetStart":"xl" },
-        { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"+12","offsetTop":"10px","offsetStart":"sm","color":"#ffffff"} ],"backgroundColor":"#000000","width":"40px","height":"40px","cornerRadius":"60px","offsetTop":"xl" }
-      ],"height":"60px" } ] },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"Total Price","weight":"bold","size":"sm","color":"#000000"} ],"offsetTop":"lg" },
-      { "type":"box","layout":"vertical","contents":[ {"type":"text","text":"180$ / night","offsetTop":"md","weight":"bold","color":"#3F92D8"} ],"height":"50px","offsetTop":"sm" },
-      { "type":"button","action":{"type":"uri","label":"Book Now","uri":"http://linecorp.com/"},"style":"primary","color":"#3F92D8" }
-    ],"paddingAll":"0px","paddingBottom":"10px","paddingStart":"lg","paddingEnd":"lg","paddingTop":"lg" } }
-  ]
-};
-
-const KILO_WIDTH = 260; // px, LINE "kilo" bubble width
-
-const carousel = document.getElementById("carousel");
-FLEX.contents.forEach(bubble => {
-  const wrap = document.createElement("div");
-  wrap.className = "bubble";
-  wrap.style.width = KILO_WIDTH + "px";
-  const body = render(bubble.body, null);
-  if (body){
-    body.style.width = "100%";
-    wrap.appendChild(body);
-  }
-  carousel.appendChild(wrap);
-});
-
-// Flag the inconsistent +N badge on bubble 3 (offsetStart "sm" vs "10px")
-const plusLabels = [...carousel.querySelectorAll('[data-badge="plus"]')];
-const third = plusLabels[2];
-if (third){
-  const circle = third.parentElement;      // the black circular box
-  if (circle){ circle.setAttribute("data-issue", "offset"); pin(circle, "4"); }
-}
-
-// toggle
-const toggle = document.getElementById("annotToggle");
-toggle.addEventListener("change", () => {
-  document.body.classList.toggle("annot", toggle.checked);
-});
+  const CH = "M20 6 9 17l-5-5";
+  const items = [
+    ['รูปหลัก', 'ใช้รูปจาก villadd.com (URL ฝังใน <code>&lt;img&gt;</code>)'],
+    ['ชื่อ', '<span class="old">Deluxe Rooms</span> → <b>The H pool villa</b>'],
+    ['หัวข้อ', '<span class="old">Discription</span> → <b>รายละเอียด</b> + ข้อความใหม่ ตัด 3 บรรทัด'],
+    ['สิ่งอำนวยความสะดวก', 'แทน Facilties เดิมด้วยไอคอน lucide 6 ตัว (icon เท่านั้น)'],
+    ['ราคา', '<b>ราคาเริ่มต้น/คืน</b> · <span class="old">120$</span> → <b>5,400 บาท</b>'],
+    ['ปุ่ม', '<span class="old">Book Now</span> → <b>จองเลย</b>'],
+  ];
+  const ul = document.getElementById('changes');
+  items.forEach(([t, d]) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${CH}"/></svg></span><span><b>${t}</b> — ${d}</span>`;
+    ul.appendChild(li);
+  });
 </script>
